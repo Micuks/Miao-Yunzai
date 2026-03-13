@@ -5,3 +5,20 @@ apps:
     exp_backoff_restart_delay: 1000
     env:
       app_type: pm2
+      OPENCLAW_BASE_URL: http://127.0.0.1:18789
+      OPENCLAW_TRANSPORT: ws
+      OPENCLAW_WS_URL: ws://127.0.0.1:18789
+      OPENCLAW_WS_PATHS: /
+      OPENCLAW_WS_CONNECT_METHODS: connect
+      OPENCLAW_WS_CLIENT_ID: gateway-client
+      OPENCLAW_WS_CLIENT_MODE: backend
+      OPENCLAW_WS_ROLE: operator
+      OPENCLAW_WS_SCOPES: operator.read,operator.write
+      OPENCLAW_WS_SUBMIT_METHODS: chat.send
+      OPENCLAW_WS_HISTORY_METHODS: chat.history
+      OPENCLAW_WS_HEALTH_METHODS: health
+      OPENCLAW_PROTOCOL_VERSIONS: 3,7
+      OPENCLAW_WS_USE_AUTH_HEADER: "false"
+      # Set OPENCLAW_TOKEN in your shell/.env before running pm2.
+      NO_PROXY: localhost,127.0.0.1
+      no_proxy: localhost,127.0.0.1

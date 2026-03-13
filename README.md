@@ -84,6 +84,24 @@ pnpm pm2 startup
 
 </details>
 
+## 安全配置建议
+
+- 不要将任何密钥、token、密码提交到 Git 仓库。
+- `config/pm2.yaml` 仅保留示例地址，生产环境请通过环境变量注入密钥。
+- OpenClaw 推荐至少设置以下环境变量：
+
+```sh
+export OPENCLAW_BASE_URL="http://127.0.0.1:18789"
+export OPENCLAW_WS_URL="ws://127.0.0.1:18789"
+export OPENCLAW_TOKEN="your-openclaw-token"
+```
+
+- 提交前可执行一次敏感信息扫描：
+
+```sh
+rg -n "OPENCLAW_TOKEN|API_KEY|password|PRIVATE KEY|BEGIN RSA|Bearer\\s+" -S .
+```
+
 <details><summary>Docker 安装</summary>
 
 ```sh
